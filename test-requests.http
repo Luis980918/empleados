@@ -1,0 +1,23 @@
+# Archivo de pruebas HTTP para el Servicio de Empleados
+# Usar con REST Client o similar
+
+### Health Check - Verificar que el servicio esté funcionando
+GET http://localhost:8080/api/empleados/health
+
+### Registrar Empleado - Caso exitoso
+GET http://localhost:8080/api/empleados/registrar?nombres=Juan&apellidos=Pérez&tipoDocumento=CC&numeroDocumento=12345678&fechaNacimiento=1990-05-15&fechaVinculacion=2020-01-15&cargo=Desarrollador&salario=5000000
+
+### Registrar Empleado - Error de validación (menor de edad)
+GET http://localhost:8080/api/empleados/registrar?nombres=María&apellidos=García&tipoDocumento=CC&numeroDocumento=87654321&fechaNacimiento=2010-12-20&fechaVinculacion=2023-01-01&cargo=Practicante&salario=1160000
+
+### Registrar Empleado - Error de validación (campos vacíos)
+GET http://localhost:8080/api/empleados/registrar?nombres=&apellidos=&tipoDocumento=CC&numeroDocumento=11223344&fechaNacimiento=1995-03-10&fechaVinculacion=2022-06-15&cargo=Analista&salario=3500000
+
+### Registrar Empleado - Error de validación (salario inválido)
+GET http://localhost:8080/api/empleados/registrar?nombres=Carlos&apellidos=López&tipoDocumento=CC&numeroDocumento=55667788&fechaNacimiento=1985-08-22&fechaVinculacion=2021-03-10&cargo=Coordinador&salario=-1000000
+
+### Registrar Empleado - Error de validación (formato de fecha incorrecto)
+GET http://localhost:8080/api/empleados/registrar?nombres=Ana&apellidos=Martínez&tipoDocumento=CC&numeroDocumento=99887766&fechaNacimiento=22/08/1992&fechaVinculacion=2020-11-30&cargo=Supervisora&salario=4200000
+
+### Probar Servicio SOAP directamente
+GET http://localhost:8080/api/empleados/test-soap?nombres=Pedro&apellidos=Ramírez&tipoDocumento=CC&numeroDocumento=44556677&fechaNacimiento=1988-04-12&fechaVinculacion=2019-09-01&cargo=Gerente&salario=8000000

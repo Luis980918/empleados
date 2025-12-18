@@ -1,0 +1,110 @@
+{
+  "descripcion": "Ejemplos de respuestas del Servicio REST de Empleados",
+  
+  "ejemplo_respuesta_exitosa": {
+    "success": true,
+    "message": "Empleado procesado exitosamente",
+    "empleado": {
+      "nombres": "Juan",
+      "apellidos": "Pérez",
+      "tipoDocumento": "CC",
+      "numeroDocumento": "12345678",
+      "fechaNacimiento": "1990-05-15",
+      "fechaVinculacion": "2020-01-15",
+      "cargo": "Desarrollador",
+      "salario": 5000000.0,
+      "edad": {
+        "años": 34,
+        "meses": 7,
+        "dias": 3
+      },
+      "tiempoVinculacion": {
+        "años": 4,
+        "meses": 11,
+        "dias": 3
+      }
+    },
+    "soapResult": "SUCCESS: Empleado guardado exitosamente con ID: 1"
+  },
+
+  "ejemplo_respuesta_error_validacion": {
+    "success": false,
+    "message": "Error de validación",
+    "errors": [
+      "Los nombres son obligatorios",
+      "El empleado debe ser mayor de edad (18 años o más)",
+      "El salario debe ser mayor a 0"
+    ]
+  },
+
+  "ejemplo_respuesta_error_fecha": {
+    "success": false,
+    "message": "La fecha de nacimiento no puede ser posterior a la fecha actual",
+    "errors": []
+  },
+
+  "ejemplo_respuesta_error_salario": {
+    "success": false,
+    "message": "El salario debe ser un número válido",
+    "errors": []
+  },
+
+  "ejemplo_respuesta_health_check": {
+    "status": "UP",
+    "message": "Servicio de empleados funcionando correctamente"
+  },
+
+  "solicitudes_ejemplo": {
+    "curl_exitoso": "curl \"http://localhost:8080/api/empleados/registrar?nombres=Juan&apellidos=Pérez&tipoDocumento=CC&numeroDocumento=12345678&fechaNacimiento=1990-05-15&fechaVinculacion=2020-01-15&cargo=Desarrollador&salario=5000000\"",
+    
+    "curl_error_menor_edad": "curl \"http://localhost:8080/api/empleados/registrar?nombres=María&apellidos=García&tipoDocumento=CC&numeroDocumento=87654321&fechaNacimiento=2010-12-20&fechaVinculacion=2023-01-01&cargo=Practicante&salario=1160000\"",
+    
+    "curl_health_check": "curl \"http://localhost:8080/api/empleados/health\""
+  },
+
+  "servicios_soap_disponibles": {
+    "guardarEmpleado": {
+      "descripcion": "Guarda un empleado en la base de datos",
+      "parametros": ["nombres", "apellidos", "tipoDocumento", "numeroDocumento", "fechaNacimiento", "fechaVinculacion", "cargo", "salario"],
+      "respuesta": "SUCCESS: Empleado guardado exitosamente con ID: 1"
+    },
+    
+    "buscarEmpleado": {
+      "descripcion": "Busca un empleado por número de documento",
+      "parametros": ["numeroDocumento"],
+      "respuesta": "FOUND: ID=1, Nombre=Juan Pérez, Cargo=Desarrollador, Salario=5000000.00"
+    },
+    
+    "eliminarEmpleado": {
+      "descripcion": "Elimina un empleado por número de documento",
+      "parametros": ["numeroDocumento"],
+      "respuesta": "SUCCESS: Empleado eliminado exitosamente"
+    }
+  },
+
+  "endpoints_disponibles": {
+    "registrar_empleado": {
+      "url": "http://localhost:8080/api/empleados/registrar",
+      "metodo": "GET",
+      "descripcion": "Registra un nuevo empleado con validaciones completas"
+    },
+    
+    "health_check": {
+      "url": "http://localhost:8080/api/empleados/health",
+      "metodo": "GET",
+      "descripcion": "Verifica el estado del servicio"
+    },
+    
+    "test_soap": {
+      "url": "http://localhost:8080/api/empleados/test-soap",
+      "metodo": "GET",
+      "descripcion": "Prueba directa del servicio SOAP"
+    },
+    
+    "soap_wsdl": {
+      "url": "http://localhost:8080/soap/EmpleadoService?wsdl",
+      "metodo": "GET",
+      "descripcion": "WSDL del servicio SOAP"
+    }
+  }
+}
